@@ -1,17 +1,19 @@
 {
-  "name": "Linux XFCE GUI",
+  "name": "LINUX-GUI XFCE",
   "build": {
     "dockerfile": "Dockerfile"
   },
   "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
-      "label": "XFCE Desktop",
-      "onAutoForward": "openBrowser"
+      "label": "XFCE Desktop (noVNC)",
+      "protocol": "http",
+      "onAutoForward": "notify"
     }
   },
   "remoteUser": "vscode",
   "containerEnv": {
     "DISPLAY": ":1"
-  }
+  },
+  "postCreateCommand": "echo 'XFCE desktop ready on port 6080'"
 }
