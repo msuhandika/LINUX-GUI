@@ -20,4 +20,4 @@ COPY supervisord.conf /etc/supervisor/conf.d/xfce.conf
 
 EXPOSE 6080
 
-CMD ["/usr/bin/supervisord", "-n", "-c", "/etc/supervisor/supervisord.conf"]
+CMD ["/usr/bin/supervisord", "-n", "-c", "/etc/supervisor/conf.d/xfce.conf"]
