@@ -16,8 +16,9 @@ RUN apt-get update \
     && chown vscode:vscode /tmp/runtime-vscode \
     && chmod 700 /tmp/runtime-vscode
 
-COPY supervisord.conf /etc/supervisor/conf.d/xfce.conf
+COPY start-xfce.sh /usr/local/bin/start-xfce.sh
+RUN chmod +x /usr/local/bin/start-xfce.sh
 
 EXPOSE 6080
 
-CMD ["/usr/bin/supervisord", "-n", "-c", "/etc/supervisor/conf.d/xfce.conf"]
+CMD ["/usr/local/bin/start-xfce.sh"]
